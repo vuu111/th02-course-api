@@ -1,0 +1,55 @@
+# TH02 — Danh sách học liệu từ REST API
+
+Ứng dụng di động lấy và hiển thị danh sách học liệu thật từ REST API bằng `fetch()` và `async/await`, có xử lý trạng thái tải, lỗi kết nối, tìm kiếm và tải lại.
+
+## Chức năng
+
+### Đã hoàn thành
+- Gọi REST API công khai qua lớp dịch vụ riêng `src/api/coursesApi.js` (`fetchCourses()`), kiểm tra `response.ok`, định dạng JSON, kiểu mảng và các trường bắt buộc (`id`, `title`, `body`), có timeout bằng `AbortController`.
+- Hiển thị trạng thái **đang tải** (`ActivityIndicator`), **tải thành công** (`FlatList` với component `CourseCard.js`) và **lỗi kết nối/HTTP** kèm thông báo tiếng Việt rõ ràng.
+- Tìm kiếm/lọc danh sách theo tiêu đề hoặc nội dung (`TextInput`), hiển thị **"Không có kết quả"** khi không khớp từ khóa kèm nút xóa bộ lọc.
+- Nút **Tải lại / Thử lại** xóa trạng thái lỗi cũ, gọi lại API và bị vô hiệu hóa khi đang tải để tránh bấm liên tục; hỗ trợ kéo xuống để làm mới (`onRefresh`).
+- Chạm vào một thẻ học liệu để mở modal xem toàn bộ nội dung chi tiết.
+
+### Chưa thực hiện
+- Không có backend riêng (sử dụng API mẫu công khai theo yêu cầu bài TH02).
+
+## Công nghệ và dữ liệu
+- React Native (`0.88.2`), Expo (`~58.1.5`), JavaScript (`.js`).
+- API sử dụng: `https://jsonplaceholder.typicode.com/posts?_limit=24`
+- Cấu trúc mã nguồn:
+  ```text
+  th02-course-api/
+  ├── App.js
+  ├── index.js
+  ├── app.json
+  ├── package.json
+  ├── README.md
+  └── src/
+      ├── api/
+      │   └── coursesApi.js
+      └── components/
+          └── CourseCard.js
+  ```
+
+## Chạy chương trình
+```bash
+npm install
+npx expo start
+```
+Mở bằng **Expo Go** trên Android/iOS (hoặc trình giả lập Android/iOS). Có thể chạy `npm run web` để xem nhanh trên trình duyệt.
+
+## Tự kiểm thử
+| Kịch bản | Trạng thái |
+| --- | --- |
+| Gọi API mẫu thật bằng `fetchCourses()` (kiểm tra trên Node) | Đã kiểm tra (xem kết quả chạy) |
+| Đóng gói Metro/Expo bundle (`npx expo export`) | Đã kiểm tra (xem kết quả chạy) |
+| Có mạng: hiển thị danh sách 24 học liệu | CHƯA THỬ trên thiết bị Expo Go |
+| Tìm kiếm có kết quả / không có kết quả ("Không có kết quả") | CHƯA THỬ trên thiết bị Expo Go |
+| Tắt Internet, bấm **Tải lại** → hiện thông báo lỗi | CHƯA THỬ trên thiết bị Expo Go |
+| Bật mạng lại, bấm **Thử lại / Tải lại** → hiển thị lại danh sách | CHƯA THỬ trên thiết bị Expo Go |
+
+> Trước khi nộp bài trên PLAI, hãy tự chạy ứng dụng trên Expo Go/giả lập, kiểm thử cả tình huống có mạng và mất mạng, sau đó cập nhật bảng kết quả trung thực.
+
+## Ghi chú thực hành với PLAI
+- (Tự cập nhật sau khi hỏi AI trên `https://troly.ngocminhtran.com` bằng tài khoản PLAI của bạn, ví dụ: cách xử lý `try/catch/finally` để không bị kẹt trạng thái `loading` khi mất mạng và cách bạn tự kiểm tra lại.)
