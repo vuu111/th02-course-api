@@ -2,6 +2,13 @@
 
 Ứng dụng di động lấy và hiển thị danh sách học liệu thật từ REST API bằng `fetch()` và `async/await`, có xử lý trạng thái tải, lỗi kết nối, tìm kiếm và tải lại.
 
+## Hình ảnh giao diện
+> Ảnh chụp thực tế từ ứng dụng chạy trên **Expo Web (khung màn hình di động 390×844)** với dữ liệu thật từ JSONPlaceholder API.
+
+| Danh sách học liệu từ API | Modal xem chi tiết | Tìm kiếm không có kết quả |
+| :---: | :---: | :---: |
+| ![Danh sách học liệu](screenshots/01-course-list.png) | ![Chi tiết học liệu](screenshots/02-course-detail-modal.png) | ![Không có kết quả](screenshots/03-course-search-empty.png) |
+
 ## Chức năng
 
 ### Đã hoàn thành
