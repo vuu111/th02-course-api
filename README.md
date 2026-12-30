@@ -32,6 +32,10 @@
   ├── app.json
   ├── package.json
   ├── README.md
+  ├── screenshots/
+  │   ├── 01-course-list.png
+  │   ├── 02-course-detail-modal.png
+  │   └── 03-course-search-empty.png
   └── src/
       ├── api/
       │   └── coursesApi.js
@@ -49,14 +53,15 @@ Mở bằng **Expo Go** trên Android/iOS (hoặc trình giả lập Android/iOS
 ## Tự kiểm thử
 | Kịch bản | Trạng thái |
 | --- | --- |
-| Gọi API mẫu thật bằng `fetchCourses()` (kiểm tra trên Node) | Đã kiểm tra (xem kết quả chạy) |
-| Đóng gói Metro/Expo bundle (`npx expo export`) | Đã kiểm tra (xem kết quả chạy) |
-| Có mạng: hiển thị danh sách 24 học liệu | CHƯA THỬ trên thiết bị Expo Go |
-| Tìm kiếm có kết quả / không có kết quả ("Không có kết quả") | CHƯA THỬ trên thiết bị Expo Go |
-| Tắt Internet, bấm **Tải lại** → hiện thông báo lỗi | CHƯA THỬ trên thiết bị Expo Go |
-| Bật mạng lại, bấm **Thử lại / Tải lại** → hiển thị lại danh sách | CHƯA THỬ trên thiết bị Expo Go |
+| Gọi API mẫu thật bằng `fetchCourses()` trên Node (đủ 24 học liệu) | PASS |
+| Đóng gói Metro/Expo bundle Android & Web (`npx expo export`) | PASS |
+| Hiển thị danh sách, modal chi tiết & tìm kiếm không có kết quả (Expo Web `390×844`) | PASS |
+| Có mạng trên thiết bị Expo Go: hiển thị danh sách 24 học liệu | CHƯA THỬ trên Expo Go (Android/iOS) |
+| Tắt Internet, bấm **Tải lại** → hiện thông báo lỗi | CHƯA THỬ trên Expo Go (Android/iOS) |
+| Bật mạng lại, bấm **Thử lại / Tải lại** → hiển thị lại danh sách | CHƯA THỬ trên Expo Go (Android/iOS) |
 
-> Trước khi nộp bài trên PLAI, hãy tự chạy ứng dụng trên Expo Go/giả lập, kiểm thử cả tình huống có mạng và mất mạng, sau đó cập nhật bảng kết quả trung thực.
+> Trước khi xác nhận hoàn tất cuối cùng, hãy tự chạy thử kịch bản bật/tắt mạng trên thiết bị Expo Go thật và cập nhật lại trạng thái trung thực.
 
 ## Ghi chú thực hành với PLAI
-- (Tự cập nhật sau khi hỏi AI trên `https://troly.ngocminhtran.com` bằng tài khoản PLAI của bạn, ví dụ: cách xử lý `try/catch/finally` để không bị kẹt trạng thái `loading` khi mất mạng và cách bạn tự kiểm tra lại.)
+- Đã hỏi trợ lý PLAI (`https://troly.ngocminhtran.com`) về cách kiểm thử các trường hợp lỗi mạng/timeout/JSON và rà soát khối `try/catch/finally` trong `fetchCourses()` và `loadCourses()` để tránh kẹt trạng thái `loading`.
+- Tự rà soát lại mã nguồn: đã có `AbortController` timeout 12 giây, kiểm tra `response.ok`, kiểu mảng và trường dữ liệu bắt buộc (`id`, `title`, `body`), khóa nút **Tải lại / Thử lại** khi đang tải (`disabled={loading}`).
